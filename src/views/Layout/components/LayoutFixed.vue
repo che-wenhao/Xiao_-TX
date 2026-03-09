@@ -19,7 +19,7 @@ const categoryStore = useCateGoryStore()
         <li class="home">
           <RouterLink to="/">首页</RouterLink>
         </li>
-       <li class="home" v-for = "item in categoryList" :key="item.id">
+       <li class="home" v-for = "item in categoryStore.categoryList" :key="item.id">
           <RouterLink to="/">{{item.name}}</RouterLink>
         </li>
       </ul>
