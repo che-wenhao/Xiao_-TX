@@ -1,21 +1,7 @@
 <script setup>
-import { getCategoryAPI } from '@/apis/layout'
-import { onMounted } from 'vue';
-import { ref } from 'vue';
+import { useCateGoryStore } from '@/stores/category'
 
-
-const categoryList = ref([])
-const getCategory = async()=>{
-  const res = await getCategoryAPI()
-  console.log(res);
-  categoryList.value = res.result
-  
-}
-
-onMounted(()=>{
-  getCategory()
-})
-
+const categoryStore = useCateGoryStore()
 
 </script>
 
@@ -26,8 +12,11 @@ onMounted(()=>{
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
       <ul class="app-header-nav">
+        <!-- <li class="home">
+          <RouterLink to="/">首页</RouterLink>
+        </li> -->
         <!-- <RouterLink to="/">首页</RouterLink> -->
-        <li class="home" v-for = "item in categoryList" :key="item.id">
+        <li class="home" v-for = "item in categoryStore.categoryList" :key="item.id">
           <RouterLink to="/">{{item.name}}</RouterLink>
         </li>
         

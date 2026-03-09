@@ -1,6 +1,7 @@
 <template>
   <div>
     <!-- 二级路由出口 -->
+    <LayoutFixed />
     <LayoutNav />
     <LayoutHeader />
     <RouterView />
@@ -12,6 +13,13 @@
 import LayoutNav from './components/LayoutNav.vue'
 import LayoutHeader from './components/LayoutHeader.vue'
 import LayoutFooter from './components/LayoutFooter.vue'
+import LayoutFixed from './components/LayoutFixed.vue'
+
+//触发获取导航列表的action
+import { useCateGoryStore } from '@/stores/category'
+import { onMounted } from 'vue'
+const categoryStore = useCateGoryStore()
+onMounted(() => categoryStore.getCategory())
 </script>
 <style scoped>
 </style>
