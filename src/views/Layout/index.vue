@@ -4,7 +4,9 @@
     <LayoutFixed />
     <LayoutNav />
     <LayoutHeader />
-    <RouterView />
+    <!-- 二级路由出口添加key属性，避免重复渲染 -->
+     <RouterView />
+    <!-- <RouterView :key="$route.fullPath" /> -->
     <LayoutFooter />
   </div>
 </template>

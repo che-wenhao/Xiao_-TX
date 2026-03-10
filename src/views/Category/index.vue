@@ -1,30 +1,13 @@
 <script setup>
-import { getCategoryAPI } from '@/apis/category';
-import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
-import { getBannerAPI } from '@/apis/home'
+import { useBanner } from '@/views/Category/composables/UseBanner.js'
 import GoodsItem from '../Home/components/GoodsItem.vue';
-//获取数据
-const categoryData = ref({})
-const route = useRoute()
-const getCategory = async ()=>{
-  const res = await getCategoryAPI(route.params.id)
-  categoryData.value = res.result
-}
-onMounted(()=>{
-  getCategory()
-})
-//获取banner
-const bannerList = ref([])
-const getBanner = async () => {
-  const res = await getBannerAPI({
-    distributionSite:'2'
-  })
-  // console.log(res);
-  bannerList.value = res.result
-}
+import { useCategory } from '@/views/Category/composables/UseCategory.js'
 
-onMounted(() => getBanner())
+//获取分类数据
+const {categoryData} = useCategory()
+
+//获取banner
+const {bannerList} = useBanner()
 </script>
 
 <template>
