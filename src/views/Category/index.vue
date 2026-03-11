@@ -15,7 +15,7 @@ const {bannerList} = useBanner()
     <div class="container m-top-20">
       <!-- 面包屑 -->
       <div class="bread-container">
-        <el-breadcrumb separator=">>">
+        <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
           <el-breadcrumb-item>{{categoryData.name}}</el-breadcrumb-item>
         </el-breadcrumb>
