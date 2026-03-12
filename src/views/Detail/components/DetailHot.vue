@@ -6,6 +6,7 @@ import { onMounted } from 'vue'
 import { ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { computed } from 'vue'
+
 //设计props参数适配不同title和数据
  const props = defineProps({
   hotType:{
