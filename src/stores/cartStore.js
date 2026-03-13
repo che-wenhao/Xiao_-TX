@@ -20,9 +20,17 @@ export const useCartStore = defineStore('cart', () => {
       cartList.value.push(goods)
     }
   }
+  //删除购物车
+  const delCart = (skuId) => {
+    // 思路1，找到要删除项的下标值，然后用-splice
+    // 思路2，用数组过滤的方法 - filter
+    const index = cartList.value.findIndex((item) => skuId === item.skuId)
+    cartList.value.splice(index, 1)
+  }
   return {
     cartList,
-    addCart
+    addCart,
+    delCart
   }
 },
   {
