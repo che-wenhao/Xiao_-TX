@@ -1,10 +1,12 @@
 <script setup>
+import { Value } from 'sass';
 import { ref } from 'vue';
 
 //按照接口字段，定义登录表单的表单数据
 const loginForm = ref({
   account: '',
-  password: ''
+  password: '',
+  agree:true
 })
   //准备规则对象
   const rules = ref({
@@ -14,6 +16,17 @@ const loginForm = ref({
     password: [
       { required: true, message: '密码不能为空', trigger: 'blur' },
       { min: 6,max:14, message: '密码长度必须在6-14位之间', trigger: 'blur' }
+    ],
+    agree: [
+      {
+        validator:(rule,value,callback)=>{
+          if(value){
+            callback()
+          }else{
+            callback(new Error('请先同意隐私条款和服务条款'))
+          }
+        }
+      }
     ]
   })
 </script>
@@ -48,8 +61,8 @@ const loginForm = ref({
               <el-form-item prop="password" label="密码">
                 <el-input v-model="loginForm.password" />
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox  size="large">
+              <el-form-item  prop="agree" label-width="22px">
+                <el-checkbox size="large" v-model="loginForm.agree">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
