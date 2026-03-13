@@ -2,7 +2,7 @@
 import ImgView from './ImgView/index.vue'
 import XtxSku from './XtxSku/index.vue'
 //注册组件
-const componentPlugin = {
+export const componentPlugin = {
   install(app) {
     app.component('XtxImgView', ImgView)
     app.component('XtxSku', XtxSku)
