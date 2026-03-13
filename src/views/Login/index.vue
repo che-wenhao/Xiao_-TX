@@ -1,6 +1,14 @@
 <script setup>
 import { Value } from 'sass';
 import { ref } from 'vue';
+import'element-plus/theme-chalk/el-message.css'
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import { useUserStore } from '@/stores/user'
+
+const userStore = useUserStore()
+
+
 
 //按照接口字段，定义登录表单的表单数据
 const loginForm = ref({
@@ -31,12 +39,15 @@ const loginForm = ref({
   })
   // 获取form实例做统一校验
   const formRef = ref(null)
+  const router = useRouter()
   const doLogin = ()=>{
-    formRef.value.validator((valid)=>{
+    const {account,password} = loginForm.value
+    formRef.value.validate(async (valid)=>{
       if(valid){
-        console.log('校验通过');
-      }else{
-        console.log('校验不通过');
+        await userStore.getSserInfo({account,password})
+        ElMessage({type:'success',message:'登录成功'})
+        //跳转首页
+        router.replace({path:'/'})
       }
     })
   }
