@@ -29,6 +29,19 @@ const loginForm = ref({
       }
     ]
   })
+  // 获取form实例做统一校验
+  const formRef = ref(null)
+  const doLogin = ()=>{
+    formRef.value.validator((valid)=>{
+      if(valid){
+        console.log('校验通过');
+      }else{
+        console.log('校验不通过');
+      }
+    })
+  }
+  //用户名和密码只需通过简单的配置（复杂功能可以通过多个不同组件拆解）
+  //自定义校验规则
 </script>
 
 //多模板渲染
@@ -53,7 +66,7 @@ const loginForm = ref({
         </nav>
         <div class="account-box">
           <div class="form">
-            <el-form :rules="rules" :model="loginForm" label-position="right" label-width="60px"
+            <el-form ref="formRef" :rules="rules" :model="loginForm" label-position="right" label-width="60px"
               status-icon>
               <el-form-item prop="account" label="账户">
                 <el-input v-model="loginForm.account" />
@@ -66,7 +79,7 @@ const loginForm = ref({
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="doLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>
