@@ -2,6 +2,11 @@
 import { useCartStore } from '@/stores/cartStore'
 const cartStore = useCartStore()
 // const cartList = computed(() => cartStore.cartList)
+
+const singleCheck = (i,selected)=>{
+  console.log(i,selected);
+  cartStore.singleCheck(i.skuId,selected)
+}
 </script>
 
 <template>
@@ -25,11 +30,12 @@ const cartStore = useCartStore()
           <tbody>
             <tr v-for="i in cartStore.cartList" :key="i.id">
               <td>
-                <el-checkbox />
+                <!-- 单选框 -->
+                <el-checkbox :v-model="i.selected" @change = "()=>singleCheck(i,selected)" />
               </td>
               <td>
                 <div class="goods">
-                  <RouterLink to="/"><img :src="i.picture" alt="" /></RouterLink>
+                  <RouterLink to="/"><img :src="i.pictures" alt="" /></RouterLink>
                   <div>
                     <p class="name ellipsis">
                       {{ i.name }}

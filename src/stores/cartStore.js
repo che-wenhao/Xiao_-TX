@@ -34,12 +34,19 @@ export const useCartStore = defineStore('cart', () => {
   // 2 总价
   const allPrice = computed(() => cartList.value.reduce((a, c) => a + c.price * c.count, 0))
 
+
+  // 单选功能
+  const singleCheck = (skuID, selected) => {
+    const item = cartList.value.find((item) => skuID === item.skuId)
+    item.selected = selected
+  }
   return {
     cartList,
     addCart,
     delCart,
     allCount,
-    allPrice
+    allPrice,
+    singleCheck
   }
 },
   {
