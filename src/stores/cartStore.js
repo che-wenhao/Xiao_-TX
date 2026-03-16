@@ -1,13 +1,21 @@
 //购物车模块
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-
+import { useUserStore } from '@/stores/user'
+import { insertCartAPI, findNewCartListAPI } from '@/apis/cart'
 
 export const useCartStore = defineStore('cart', () => {
+  const userStore = useUserStore()
+  const isLogin = computed(() => userStore.useInfo.token)
   //定义state-cartList
   const cartList = ref([])
-  //定以action-addCart
-  const addCart = (goods) => {
+  //定以action-addCart  
+  const addCart = async (goods) => {
+    if (isLogin.value) {
+      await insertCartAPI(goods)
+      const res = await findNewCartListAPI()
+      cartList.value = res.result
+    }
     // cartList.value.push(cart)
     //添加购物车操作
     // 已添加过 - count+1
