@@ -1,5 +1,5 @@
 <script setup>
-import { useCateGoryStore } from '@/stores/category'
+import { useCateGoryStore } from '@/stores/categoryStore'
 import HeaderCart from './HeaderCart.vue'
 
 const categoryStore = useCateGoryStore()

@@ -18,7 +18,7 @@ import LayoutFooter from './components/LayoutFooter.vue'
 import LayoutFixed from './components/LayoutFixed.vue'
 
 //触发获取导航列表的action
-import { useCateGoryStore } from '@/stores/category'
+import { useCateGoryStore } from '@/stores/categoryStore'
 import { onMounted } from 'vue'
 const categoryStore = useCateGoryStore()
 onMounted(() => categoryStore.getCategory())

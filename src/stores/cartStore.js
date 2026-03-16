@@ -1,20 +1,24 @@
 //购物车模块
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { useUserStore } from '@/stores/user'
-import { insertCartAPI, findNewCartListAPI } from '@/apis/cart'
+import { useUserStore } from '@/stores/userStore'
+import { insertCartAPI, findNewCartListAPI, delCartAPI } from '@/apis/cart'
 
 export const useCartStore = defineStore('cart', () => {
   const userStore = useUserStore()
   const isLogin = computed(() => userStore.useInfo.token)
   //定义state-cartList
   const cartList = ref([])
+  //获取最新购物车列表
+  const updateNewList = async () => {
+    const res = await findNewCartListAPI()
+    cartList.value = res.result
+  }
   //定以action-addCart  
   const addCart = async (goods) => {
     if (isLogin.value) {
       await insertCartAPI(goods)
-      const res = await findNewCartListAPI()
-      cartList.value = res.result
+      updateNewList()
     }
     // cartList.value.push(cart)
     //添加购物车操作
@@ -29,11 +33,17 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
   //删除购物车
-  const delCart = (skuId) => {
+  const delCart = async (skuId) => {
+    if (isLogin.value) {
+      await delCartAPI([skuId])
+      updateNewList()
+    } else {
+      const idx = cartList.value.findIndex((item) => skuId === item.skuId)
+      cartList.value.splice(idx, 1)
+    }
     // 思路1，找到要删除项的下标值，然后用-splice
     // 思路2，用数组过滤的方法 - filter
-    const index = cartList.value.findIndex((item) => skuId === item.skuId)
-    cartList.value.splice(index, 1)
+
   }
 
   // 计算属性

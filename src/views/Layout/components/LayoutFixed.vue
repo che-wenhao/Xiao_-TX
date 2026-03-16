@@ -1,6 +1,6 @@
 <script setup>
 import {useScroll} from '@vueuse/core'
-import { useCateGoryStore } from '@/stores/category'
+import { useCateGoryStore } from '@/stores/categoryStore'
 const {y} = useScroll(window)
 // 使用pinia中的数据
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useCateGoryStore } from '@/stores/category';
+import { useCateGoryStore } from '@/stores/categoryStore';
 
 const categoryStore = useCateGoryStore();
 </script>
