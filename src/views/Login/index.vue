@@ -45,7 +45,7 @@ const loginForm = ref({
     const {account,password} = loginForm.value
     formRef.value.validate(async (valid)=>{
       if(valid){
-        await userStore.getSserInfo({account,password})
+        await userStore.getUserInfo({account,password})
         ElMessage({type:'success',message:'登录成功'})
         //跳转首页
         router.replace({path:'/'})
